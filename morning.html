@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>6 сарын 3-ны болзоонд урьж байна 💗</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffdbe9,#ffeef5,#fff7fa);
+    font-family:'Poppins',sans-serif;
+    position:relative;
+}
+
+/* floating hearts */
+
+.heart{
+    position:absolute;
+    color:#ff9cbc;
+    animation:float 8s linear infinite;
+    opacity:0.6;
+    font-size:28px;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    30%{
+        opacity:0.7;
+    }
+
+    100%{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+.card{
+    width:90%;
+    max-width:500px;
+    background:rgba(255,255,255,0.45);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.5);
+    border-radius:35px;
+    padding:45px;
+    text-align:center;
+    box-shadow:0 10px 40px rgba(255,182,193,0.35);
+    z-index:5;
+    animation:fade 1.2s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.small{
+    letter-spacing:4px;
+    font-size:11px;
+    color:#ff8eb1;
+    margin-bottom:10px;
+}
+
+h1{
+    font-family:'Dancing Script',cursive;
+    font-size:60px;
+    color:#ff5f95;
+    margin-bottom:20px;
+}
+
+.text{
+    color:#7c5c67;
+    line-height:1.9;
+    font-size:17px;
+}
+
+.question{
+    margin-top:35px;
+    font-size:22px;
+    color:#ff5f95;
+    font-weight:600;
+}
+
+.buttons{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    padding:14px 28px;
+    border-radius:40px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:600;
+}
+
+.yes{
+    background:#ff7ba7;
+    color:white;
+}
+
+.yes:hover{
+    transform:scale(1.08);
+}
+
+.no{
+    background:white;
+    color:#ff7ba7;
+}
+
+.result{
+    margin-top:30px;
+    display:none;
+    color:#ff5f95;
+    font-size:22px;
+    animation:show 1s ease;
+}
+
+@keyframes show{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.big-heart{
+    font-size:70px;
+    margin-top:15px;
+    animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.15);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="heart" style="left:10%; animation-delay:0s;">❤</div>
+<div class="heart" style="left:20%; animation-delay:2s;">❤</div>
+<div class="heart" style="left:35%; animation-delay:4s;">❤</div>
+<div class="heart" style="left:50%; animation-delay:1s;">❤</div>
+<div class="heart" style="left:65%; animation-delay:3s;">❤</div>
+<div class="heart" style="left:80%; animation-delay:5s;">❤</div>
+
+<div class="card">
+
+<div class="small">УРИЛГА</div>
+
+<h1>Эрхэм хүндэт АЧБАЯР♡</h1>
+
+<div class="text">
+Чи миний хувьд өглөөний кофены эхний балга,
+сүүлийн нүд chocolate,
+хүнд өдрийн дараах ор,
+хүйтэн өдөр дулаахан ноосон 
+цамц шиг тийм л хүн 💗 
+<br><br>
+ 
+</div>
+
+<div class="question" id="question">
+6 сарын 3-нд надтай болзох уу?
+</div>
+
+<div class="buttons">
+
+<button class="yes" id="yesBtn" onclick="sayYes()">
+тийм 💗
+</button>
+
+<button class="no" onclick="growYes()">
+үгүй 🙄
+</button>
+
+</div>
+
+<div class="result" id="result">
+Yeaaaaay мэдсиймаа чи надаа Хайртай юм байна 💞
+
+<div class="big-heart">
+💗
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let size = 16;
+
+function growYes(){
+
+    size += 10;
+
+    document.getElementById("yesBtn").style.fontSize = size + "px";
+    document.getElementById("yesBtn").style.padding = 
+    (14 + size/3) + "px " + (28 + size/2) + "px";
+
+    const randomTexts = [
+        "😭",
+        "Ээлдээ 🥺",
+        "чи итгэлтэй байна уу? ",
+        "Нээрэнгээсээ юу?🙈",
+        "сүүлчийн боломж 🙈"
+    ];
+
+    document.getElementById("question").innerHTML =
+    randomTexts[Math.floor(Math.random() * randomTexts.length)];
+}
+
+function sayYes(){
+
+    document.getElementById("result").style.display = "block";
+
+    document.querySelector(".buttons").style.display = "none";
+
+    document.getElementById("question").innerHTML =
+    "";
+}
+
+</script>
+
+</body>
+</html>
